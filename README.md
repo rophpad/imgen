@@ -30,20 +30,20 @@ The usual approach — `html-to-image`, `html2canvas`, `dom-to-image` — serial
 | Modern CSS (`oklch()`, `color-mix()`) in serialised styles | Renders transparent or black on older WebKit                         |
 | No canvas budget awareness                                 | A high pixel ratio silently produces an empty image                  |
 
-imagegen never asks the browser to re-render anything. It reads values out and repaints them with Canvas 2D primitives — `drawImage`, `fillText`, `arcTo` — which behave identically across engines. That is the entire design.
+imgen never asks the browser to re-render anything. It reads values out and repaints them with Canvas 2D primitives — `drawImage`, `fillText`, `arcTo` — which behave identically across engines. That is the entire design.
 
 ## Install
 
-There is no package to install. Copy the `imagegen/` directory into your project:
+There is no package to install. Copy the `imgen/` directory into your project:
 
 ```sh
-cp -r imagegen src/lib/imagegen
+cp -r imgen src/lib/imgen
 ```
 
 It is plain TypeScript with no dependencies and no build step of its own. Any bundler (Vite, webpack, esbuild, Rollup, Next.js) handles it as ordinary source. Import from the directory:
 
 ```ts
-import { renderElement, deliverImage } from './lib/imagegen'
+import { renderElement, deliverImage } from './lib/imgen'
 ```
 
 To publish it as a real package instead, add a `package.json` with `"type": "module"` and point `exports` at `index.ts` (or a compiled `dist/`). Nothing in the source assumes a particular module resolution.
@@ -85,7 +85,7 @@ Assets load **before** layout, because text metrics and intrinsic image sizes bo
 Three entry points, increasing in control:
 
 ```ts
-import { renderElement, renderScene, prepareScene, deliverImage } from './lib/imagegen'
+import { renderElement, renderScene, prepareScene, deliverImage } from './lib/imgen'
 
 // 1. From a DOM element — one call, nothing to author
 const { blob, warnings } = await renderElement(cardEl, { scale: 3 })
@@ -123,7 +123,7 @@ Start with capture. Reach for a scene when you need identical output everywhere,
 ### Capture
 
 ```ts
-import { renderElement, captureElement } from './lib/imagegen'
+import { renderElement, captureElement } from './lib/imgen'
 
 const { blob, warnings } = await renderElement(cardEl, { scale: 3 })
 
@@ -146,7 +146,7 @@ const { scene, warnings } = captureElement(cardEl)
 ### Scene, via the DSL
 
 ```ts
-import { col, row, txt, img, font, defineTheme, renderScene, FILL_PARENT } from './lib/imagegen'
+import { col, row, txt, img, font, defineTheme, renderScene, FILL_PARENT } from './lib/imgen'
 
 const theme = defineTheme({
   fonts: {
@@ -375,11 +375,11 @@ This needs a thin adapter — about 30 lines, not shipped, because it depends on
 
 ```ts
 import { createCanvas, loadImage, GlobalFonts } from '@napi-rs/canvas'
-import { layoutScene } from './imagegen/layout'
-import { paintScene, type AnyCanvasContext } from './imagegen/render-canvas'
-import { cssFont, type Measurer } from './imagegen/measure'
-import { collectImages } from './imagegen/assets'
-import type { Drawable, ResolvedAssets, Scene } from './imagegen/types'
+import { layoutScene } from './imgen/layout'
+import { paintScene, type AnyCanvasContext } from './imgen/render-canvas'
+import { cssFont, type Measurer } from './imgen/measure'
+import { collectImages } from './imgen/assets'
+import type { Drawable, ResolvedAssets, Scene } from './imgen/types'
 
 GlobalFonts.registerFromPath('./fonts/Inter-Bold.ttf', 'Inter')
 
@@ -493,7 +493,7 @@ Known and deliberate, so you can decide before adopting:
 The pure core is testable without a browser, which is most of the value:
 
 ```sh
-vitest run path/to/imagegen
+vitest run path/to/imgen
 ```
 
 - `layout.spec.ts` — the full engine against a fake `Measurer`, no canvas or DOM.
