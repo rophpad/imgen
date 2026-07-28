@@ -1,4 +1,4 @@
-# imagegen
+# imgen
 
 Dependency-free image generation for the web. Describe an image as data — or capture it from the DOM — and get a PNG that renders identically on iOS Safari, Chrome Android, desktop, installed PWAs and in-app webviews.
 
