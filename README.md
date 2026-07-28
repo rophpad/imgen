@@ -1,4 +1,4 @@
-# imagegen
+# imgen
 
 Dependency-free image generation for the web. Describe an image as data — or capture it from the DOM — and get a PNG that renders identically on iOS Safari, Chrome Android, desktop, installed PWAs and in-app webviews.
 
@@ -30,7 +30,7 @@ The usual approach — `html-to-image`, `html2canvas`, `dom-to-image` — serial
 | Modern CSS (`oklch()`, `color-mix()`) in serialised styles | Renders transparent or black on older WebKit                         |
 | No canvas budget awareness                                 | A high pixel ratio silently produces an empty image                  |
 
-imagegen never asks the browser to re-render anything. It reads values out and repaints them with Canvas 2D primitives — `drawImage`, `fillText`, `arcTo` — which behave identically across engines. That is the entire design.
+imgen never asks the browser to re-render anything. It reads values out and repaints them with Canvas 2D primitives — `drawImage`, `fillText`, `arcTo` — which behave identically across engines. That is the entire design.
 
 ## Install
 
