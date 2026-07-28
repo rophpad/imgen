@@ -34,21 +34,26 @@ imagegen never asks the browser to re-render anything. It reads values out and r
 
 ## Install
 
-There is no package to install. Copy the `imagegen/` directory into your project:
+Install the package from npm:
 
 ```sh
-cp -r imagegen src/lib/imagegen
+npm install @rophpad/imagegen
 ```
 
-It is plain TypeScript with no dependencies and no build step of its own. Any bundler (Vite, webpack, esbuild, Rollup, Next.js) handles it as ordinary source. Import from the directory:
+Or use your preferred package manager:
+
+```sh
+pnpm add @rophpad/imagegen
+# or: yarn add @rophpad/imagegen
+```
+
+The package has no runtime dependencies and ships as ESM with TypeScript declarations. It works with Vite, webpack, esbuild, Rollup, and Next.js:
 
 ```ts
-import { renderElement, deliverImage } from './lib/imagegen'
+import { renderElement, deliverImage } from '@rophpad/imagegen'
 ```
 
-To publish it as a real package instead, add a `package.json` with `"type": "module"` and point `exports` at `index.ts` (or a compiled `dist/`). Nothing in the source assumes a particular module resolution.
-
-**Requirements:** TypeScript 5.x (or plain JS — types are erasable), and an ES2020 target. `tsconfig` needs `"lib": ["DOM", "ES2020"]` for the browser modules.
+**Requirements:** Node 18 or newer for development tooling. Applications should target ES2020 or newer. TypeScript consumers using the browser modules need `"lib": ["DOM", "ES2020"]` in their `tsconfig`.
 
 ## Environment support
 
@@ -85,7 +90,7 @@ Assets load **before** layout, because text metrics and intrinsic image sizes bo
 Three entry points, increasing in control:
 
 ```ts
-import { renderElement, renderScene, prepareScene, deliverImage } from './lib/imagegen'
+import { renderElement, renderScene, prepareScene, deliverImage } from '@rophpad/imagegen'
 
 // 1. From a DOM element — one call, nothing to author
 const { blob, warnings } = await renderElement(cardEl, { scale: 3 })
@@ -123,7 +128,7 @@ Start with capture. Reach for a scene when you need identical output everywhere,
 ### Capture
 
 ```ts
-import { renderElement, captureElement } from './lib/imagegen'
+import { renderElement, captureElement } from '@rophpad/imagegen'
 
 const { blob, warnings } = await renderElement(cardEl, { scale: 3 })
 
@@ -146,7 +151,7 @@ const { scene, warnings } = captureElement(cardEl)
 ### Scene, via the DSL
 
 ```ts
-import { col, row, txt, img, font, defineTheme, renderScene, FILL_PARENT } from './lib/imagegen'
+import { col, row, txt, img, font, defineTheme, renderScene, FILL_PARENT } from '@rophpad/imagegen'
 
 const theme = defineTheme({
   fonts: {
@@ -375,11 +380,11 @@ This needs a thin adapter — about 30 lines, not shipped, because it depends on
 
 ```ts
 import { createCanvas, loadImage, GlobalFonts } from '@napi-rs/canvas'
-import { layoutScene } from './imagegen/layout'
-import { paintScene, type AnyCanvasContext } from './imagegen/render-canvas'
-import { cssFont, type Measurer } from './imagegen/measure'
-import { collectImages } from './imagegen/assets'
-import type { Drawable, ResolvedAssets, Scene } from './imagegen/types'
+import { layoutScene } from '@rophpad/imagegen/layout'
+import { paintScene, type AnyCanvasContext } from '@rophpad/imagegen/render-canvas'
+import { cssFont, type Measurer } from '@rophpad/imagegen/measure'
+import { collectImages } from '@rophpad/imagegen/assets'
+import type { Drawable, ResolvedAssets, Scene } from '@rophpad/imagegen/types'
 
 GlobalFonts.registerFromPath('./fonts/Inter-Bold.ttf', 'Inter')
 
@@ -493,8 +498,13 @@ Known and deliberate, so you can decide before adopting:
 The pure core is testable without a browser, which is most of the value:
 
 ```sh
-vitest run path/to/imagegen
+npm install
+npm run typecheck
+npm test
+npm run build
 ```
+
+Before publishing, run `npm pack --dry-run` to inspect the package contents. Releases are published with `npm publish`; the scoped package is configured for public access.
 
 - `layout.spec.ts` — the full engine against a fake `Measurer`, no canvas or DOM.
 - `render.spec.ts` — the paint path against a recording stub context.

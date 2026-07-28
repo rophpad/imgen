@@ -1,0 +1,55 @@
+{
+  "name": "@rophpad/imagegen",
+  "version": "0.1.0",
+  "description": "Dependency-free, deterministic image generation for the web.",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "import": "./dist/*.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepack": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rophpad/imgen.git"
+  },
+  "bugs": {
+    "url": "https://github.com/rophpad/imgen/issues"
+  },
+  "homepage": "https://github.com/rophpad/imgen#readme",
+  "keywords": [
+    "canvas",
+    "image-generation",
+    "typescript",
+    "dom-to-image",
+    "png"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "tsup": "^8.5.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  }
+}
